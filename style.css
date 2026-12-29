@@ -68,7 +68,7 @@ section+section{padding-top:clamp(40px,5vw,64px)}
 .nums th:first-child{text-align:left;padding-left:0}
 .nums thead th{font-weight:700;vertical-align:bottom;border-bottom:3px solid var(--chalk)}
 .nums .short{display:none}
-@media (min-width:621px){.nums th{white-space:nowrap}}
+@media (min-width:1000px){.nums th{white-space:nowrap}}
 .nums .hi>*,.nums tfoot>tr>*{color:var(--yellow);font-weight:700}
 .nums tfoot>tr>*{border-top:3px solid var(--yellow);border-bottom:0}
 
