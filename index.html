@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Experiential learning marks on the blackboard</title>
+<meta name="description" content="How 1,581 first-year students were marked in experiential learning, first semester 2026-27.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5C3820">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%238a5a37'/%3E%3Crect x='3' y='3' width='26' height='26' fill='%23234539'/%3E%3Cpath d='M8 9v14M13 9v14M18 9v14M23 9v14M5 20 27 12' stroke='%23F4F3EA' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="rail" aria-label="Sections"><ul>
+  <li><a href="#spread">Tally</a></li>
+  <li><a href="#teams">Same marks</a></li>
+  <li><a href="#team-poll">Hands up</a></li>
+  <li><a href="#branches">Branches</a></li>
+  <li><a href="#parts">Ten parts</a></li>
+  <li><a href="#fixes">Corrections</a></li>
+  <li><a href="#work-out">Work it out</a></li>
+</ul></nav>
+<main class="board">
+
+<section id="spread">
+  <div class="top">
+    <div>
+      <h1>Eight in ten students scored 35 to 38 out of 40</h1>
+      <p class="lead">Experiential learning, first semester 2026-27. Pick a branch and the board is rubbed clean and counted again.</p>
+    </div>
+    <dl class="corner"><div><dt>Date</dt><dd>29-12-2026</dd></div><div><dt>Strength</dt><dd>1,581</dd></div><div><dt>Marks complete</dt><dd>1,550</dd></div><div><dt>Incomplete</dt><dd>31</dd></div></dl>
+  </div>
+  <fieldset><legend class="sr">Branch</legend><div class="pick" id="pick"></div></fieldset>
+  <p class="says" id="says" aria-live="polite"></p>
+  <div class="count"><table>
+    <colgroup><col class="a"><col><col class="c"></colgroup>
+    <thead><tr><th scope="col">Marks</th><th scope="col" id="per">Tally</th><th scope="col" class="n"><span class="long">Students</span></th></tr></thead>
+    <tbody id="tally"></tbody></table><div class="duster" id="duster"></div></div>
+  <noscript><p>Turn on JavaScript to see the tally marks and charts.</p></noscript>
+</section>
+<div class="line" data-line></div>
+
+<section id="teams">
+  <h2>Whole teams seem to get the same marks</h2>
+  <p class="lead"><span>Each student gets ten separate marks. Most students match somebody else on all ten.</span></p>
+  <div class="halves">
+    <div>
+      <h3>Out of every 100 students</h3>
+      <div class="pies">
+        <div><div data-pie="85"></div><p><b>85</b> share all ten marks with at least one other student.</p></div>
+        <div><div data-pie="23"></div><p><b>23</b> would by chance, with the same marks shuffled among students on equal totals.</p></div>
+      </div>
+    </div>
+    <div class="divide" data-divide></div>
+    <div>
+      <h3>One real group of five, names removed</h3>
+      <table class="same" id="same"></table>
+    </div>
+  </div>
+  <div class="block">
+    <h3>How many people hold the same ten marks</h3>
+    <div class="sizes">
+      <div id="sizes"></div>
+      <div>
+        <p>Groups of 4 and 5 stand out by far, and 271 of the 290 matching groups mix two or more branches. That fits mixed project teams marked together.</p>
+        <p class="note" style="margin-top:12px">The sheet has no team column. This is worked out from the marks and is not a record of who worked together.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="line" data-line></div>
+
+<section id="team-poll">
+  <div class="ask"><h2>Will you continue with your present team next semester?</h2><div class="hands" id="hands" aria-hidden="true"></div></div>
+  <div class="poll" id="poll-box">
+    <fieldset class="vote"><legend class="sr">Will you continue with your present team next semester?</legend>
+      <label class="tick"><input type="radio" name="poll" value="yes"><span>Yes</span></label>
+      <label class="tick"><input type="radio" name="poll" value="no"><span>No</span></label>
+    </fieldset>
+    <div>
+      <h3>Votes so far</h3>
+      <table class="votes"><colgroup><col class="a"><col><col class="c"></colgroup><tbody>
+        <tr><th scope="row">Yes</th><td id="poll-yes-tally"></td><td class="n" id="poll-yes"></td></tr>
+        <tr><th scope="row">No</th><td id="poll-no-tally"></td><td class="n" id="poll-no"></td></tr>
+      </tbody></table>
+      <p id="poll-total" aria-live="polite"></p>
+    </div>
+  </div>
+  <p class="note" id="poll-note" role="status"></p>
+  <p><button class="again" id="poll-again" type="button" hidden>Try again</button></p>
+</section>
+<div class="line" data-line></div>
+
+<section id="branches">
+  <h2>Civil is lowest, and the other branches sit close together</h2>
+  <p class="lead"><span>Totals out of 140. The yellow cross is the branch average, and the line covers the middle half of its students. One strong or weak team can move a branch, so small gaps mean little.</span></p>
+  <div class="draw" id="branch-chart"></div>
+</section>
+<div class="line" data-line></div>
+
+<section id="parts">
+  <h2>Poster, execution and methodology make half the difference</h2>
+  <p class="lead"><span>Most students get close to full marks in the small parts. The bigger ones decide who ends up ahead.</span></p>
+  <table class="parts" id="parts-table"></table>
+</section>
+<div class="line" data-line></div>
+
+<section id="fixes">
+  <h2>Corrections needed in the sheet</h2>
+  <dl class="fixes">
+    <div><dt>31 students have at least one phase missing</dt><dd>15 of them have no marks at all. The other 16 have low totals because an entry is blank, absent or zero.</dd></div>
+    <div><dt>Five matching students have zero for Phase I</dt><dd>Their other seven marks are identical, so it looks like one team whose Phase I was never entered. It leaves them at 18 out of 40.</dd></div>
+    <div><dt>One mark is above its limit</dt><dd>Partial Results reads 24 out of 15, which probably lifts that student's final mark.</dd></div>
+    <div><dt>One total is 5 higher than its parts</dt><dd>The phase totals were typed by hand and don't match the marks beside them.</dd></div>
+    <div><dt>Five rows look typed into the wrong columns</dt><dd>The first three marks read 19, 10 and 9 where the limits are 10, 10 and 20. The totals still look right.</dd></div>
+  </dl>
+</section>
+<div class="line" data-line></div>
+
+<section id="work-out">
+  <h2>Work out a final mark</h2>
+  <p class="lead"><span>The three phases add up to 140. That total is scaled to 40 and always rounded up.</span></p>
+  <div class="sum">
+    <div><label for="raw">Total out of 140</label>
+      <div class="enter"><button type="button" id="less" aria-label="One mark less">−</button><input id="raw" type="number" inputmode="numeric" min="0" max="140" step="1" value="126"><button type="button" id="more" aria-label="One mark more">+</button></div></div>
+    <p class="work" id="work" aria-live="polite"></p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="tray" aria-hidden="true"><i style="left:3%;width:74px;background:#F4F3EA"></i><i style="left:12%;width:46px;background:#FFE07A;transform:rotate(-4deg)"></i><i style="left:19%;width:60px;background:#FFB3C0"></i><i class="duster2"></i></div>
+  <p><span>Worked out from the first-semester experiential learning marks-entry sheet for 2026-27, as it stood on 29 December 2026. Averages leave out the 31 students with a phase missing.</span></p>
+  <p><span>This is a student-made page, not an official RVCE publication. It holds no names, USNs or email addresses.</span></p>
+</footer>
+<script src="data.js"></script>
+<script src="chalk.js"></script>
+<script src="app.js"></script>
+<script src="poll.js"></script>
+</body>
+</html>
