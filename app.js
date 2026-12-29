@@ -63,11 +63,11 @@ onWidth(() => {
 
 /* ---- every branch in numbers ---- */
 {
-  const t = $('branch-table'), hd = el('thead'), tb = el('tbody'), hr = el('tr'), n1 = v => v.toFixed(1), w0 = v => String(Math.round(v));
+  const t = $('branch-table'), hd = el('thead'), tb = el('tbody'), hr = el('tr'), n1 = v => v.toFixed(1);
   const two = (long, short) => [el('span', 'long', long), el('span', 'short', short)];
-  [['Branch', 'Branch'], ['Students', 'Students'], ['Average out of 140', 'Avg /140'], ['Average out of 40', 'Avg /40'], ['Middle half, out of 140', 'Middle half']].forEach(x => { const c = el('th'); c.scope = 'col'; c.append(...two(...x)); hr.append(c); });
-  M.branches.forEach(b => { const r = el('tr', b.code === 'CV' ? 'hi' : ''), h = el('th'); h.scope = 'row'; h.append(...two(`${b.branch} (${b.code})`, b.code)); r.append(h, ...[b.students, n1(b.avg140), n1(b.avg40), `${w0(b.q1)}–${w0(b.q3)}`].map(v => el('td', '', v))); tb.append(r); });
-  const ft = el('tfoot'), r = el('tr'), h = el('th', '', 'All'); h.scope = 'row'; r.append(h, ...[M.headline.complete.toLocaleString('en-IN'), n1(M.headline.avg140), n1(M.headline.avg40), '123–131'].map(v => el('td', '', v))); ft.append(r);
+  [['Branch', 'Branch'], ['Students', 'Students'], ['Average /140', 'Avg /140'], ['Average /40', 'Avg /40'], ['38 or more', '38+'], ['Lowest /140', 'Low'], ['Highest /140', 'High']].forEach(x => { const c = el('th'); c.scope = 'col'; c.append(...two(...x)); hr.append(c); });
+  M.branches.forEach(b => { const r = el('tr', b.code === 'CV' ? 'hi' : ''), h = el('th'); h.scope = 'row'; h.append(...two(`${b.branch} (${b.code})`, b.code)); r.append(h, ...[b.students, n1(b.avg140), n1(b.avg40), b.pct38 + '%', b.low, b.high].map(v => el('td', '', v))); tb.append(r); });
+  const ft = el('tfoot'), r = el('tr'), h = el('th', '', 'All'); h.scope = 'row'; r.append(h, ...[M.headline.complete.toLocaleString('en-IN'), n1(M.headline.avg140), n1(M.headline.avg40), M.headline.pct38 + '%', M.headline.low, M.headline.high].map(v => el('td', '', v))); ft.append(r);
   hd.append(hr); t.append(hd, tb, ft);
 }
 

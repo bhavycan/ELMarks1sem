@@ -68,6 +68,7 @@ section+section{padding-top:clamp(40px,5vw,64px)}
 .nums th:first-child{text-align:left;padding-left:0}
 .nums thead th{font-weight:700;vertical-align:bottom;border-bottom:3px solid var(--chalk)}
 .nums .short{display:none}
+@media (min-width:621px){.nums th{white-space:nowrap}}
 .nums .hi>*,.nums tfoot>tr>*{color:var(--yellow);font-weight:700}
 .nums tfoot>tr>*{border-top:3px solid var(--yellow);border-bottom:0}
 
@@ -151,5 +152,6 @@ footer p span{display:block;max-width:72ch}
   .duster{width:52px;height:110px;margin-top:-55px}
   .tray .duster2{width:96px;height:30px}
 }
+@media (max-width:350px){.nums{font-size:.84em}.nums th,.nums td{padding-left:5px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{body,.board,.rail,footer{background:#fff;color:#000;box-shadow:none}.rail,.pick,.vote,.sum{display:none}}
