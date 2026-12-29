@@ -135,7 +135,7 @@ footer p span{display:block;max-width:72ch}
   .corner div{justify-content:flex-start;gap:10px}
 }
 @media (max-width:620px){
-  .nums .long{display:none}.nums .short{display:inline}.nums th,.nums td{padding-left:8px}
+  .nums .long{display:none}.nums .short{display:inline}.nums th,.nums td{padding-left:6px}.nums{font-size:.94em}
   .corner{gap:0 16px;padding-left:0;font-size:1rem}.corner div{gap:7px}
   body{font-size:18px}
   .poll,.sum,.ask{grid-template-columns:minmax(0,1fr)}
