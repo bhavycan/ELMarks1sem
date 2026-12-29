@@ -1,5 +1,5 @@
 (() => {
-const C = window.chalk, {svg, stroke, path, box, tally} = C, $ = id => document.getElementById(id), wrap = $('poll-box');
+const C = window.chalk, {svg, stroke, path, box, shade} = C, $ = id => document.getElementById(id), wrap = $('poll-box');
 const inputs = [...wrap.querySelectorAll('input')], note = $('poll-note'), again = $('poll-again');
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 let live = location.protocol !== 'file:', id = store.get('poll-id'), mine = null, counts = null, retry = null;
@@ -10,9 +10,12 @@ inputs.forEach((i, n) => { C.start(300 + n); const s = svg('svg', {viewBox: '0 0
 
 function show() {
   if (!counts) return;
-  const total = counts.yes + counts.no, room = $('poll-yes-tally').clientWidth - 10, fit = Math.max(20, Math.floor(room / 22) * 5), per = Math.max(1, Math.ceil(Math.max(counts.yes, counts.no) / fit)), y = total ? Math.round(100 * counts.yes / total) : 0; C.start(320);
-  [['yes', y], ['no', total ? 100 - y : 0]].forEach(([c, p]) => { const n = counts[c]; $('poll-' + c + '-tally').replaceChildren(tally(n ? Math.max(1, Math.round(n / per)) : 0, room, 30)); $('poll-' + c).textContent = `${n} ${n === 1 ? 'vote' : 'votes'}, ${p}%`; });
-  $('poll-total').textContent = !total ? 'Nobody has voted yet. Be the first.' : `${total} ${total === 1 ? 'vote' : 'votes'} in all. One stroke is ${per === 1 ? 'one vote' : `about ${per} votes`}.`;
+  const total = counts.yes + counts.no, y = total ? Math.round(100 * counts.yes / total) : 0; C.start(320);
+  [['yes', y, 'y'], ['no', total ? 100 - y : 0, 'w']].forEach(([c, p, k]) => {
+    const n = counts[c], cell = $('poll-' + c + '-bar'), room = cell.clientWidth - 16, s = svg('svg', {width: room, height: 34, 'aria-hidden': 'true'}), w = Math.max(6, room * n / (total || 1) - 4);
+    if (n) s.append(path(shade(2, 3, w, 27, 7.5), k, 2.8, {opacity: k === 'y' ? .95 : .6}), path(box(2, 3, w, 27), k, 2.8));
+    cell.replaceChildren(s); $('poll-' + c).textContent = `${n} ${n === 1 ? 'vote' : 'votes'}, ${p}%`; });
+  $('poll-total').textContent = !total ? 'Nobody has voted yet. Be the first.' : `${total} ${total === 1 ? 'vote' : 'votes'} in all.`;
 }
 const say = t => { note.textContent = t; };
 async function call(choice) {

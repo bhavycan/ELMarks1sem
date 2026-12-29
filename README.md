@@ -21,3 +21,4 @@ Double-click index.html to see the site on your laptop. The shared poll only wor
 - To clear the votes, delete the key team-poll-2026-27 in the Upstash data browser.
 - The page asks search engines not to list it. To change that, remove the "robots" line in index.html.
 - Font: Kalam by Indian Type Foundry, open licence, in the assets folder.
+- Branch counts under 5 are left out of data.js on purpose. Do not add the original marks sheet to this repo.

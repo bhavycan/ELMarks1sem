@@ -57,16 +57,7 @@ section+section{padding-top:clamp(40px,5vw,64px)}
 .says{margin-top:4px;min-height:1.5em}
 
 .count{position:relative;margin-top:8px}
-.count table{border-collapse:collapse;width:100%;table-layout:fixed}
-.count th,.count td{padding:0;text-align:left;font-weight:400;vertical-align:middle;height:30px;border-bottom:1.5px solid var(--rule);line-height:1}
-.count thead th{font-weight:700;height:32px}
-.count col.a{width:92px}.count col.c{width:92px}
-.count tbody th{font-size:1.2rem;padding-top:5px}
-.count td.n{text-align:right;font-weight:700;font-size:1.2rem;padding-top:5px}
-.count th.n{text-align:right}
-.count tr.hi>*{color:var(--yellow)}
-.count tr.hi .w{stroke:var(--yellow)}
-.duster{position:absolute;top:50%;left:0;width:74px;height:150px;margin-top:-75px;border-radius:7px;background:linear-gradient(90deg,#c99a5f 0 60%,#e9e4d6 60% 66%,#4a5560 66%);box-shadow:0 12px 20px rgba(0,0,0,.45);opacity:0;pointer-events:none}
+.duster{position:absolute;top:50%;left:0;width:78px;height:170px;margin-top:-85px;border-radius:7px;background:linear-gradient(90deg,#c99a5f 0 60%,#e9e4d6 60% 66%,#4a5560 66%);box-shadow:0 12px 20px rgba(0,0,0,.45);opacity:0;pointer-events:none}
 
 /* two halves of the board */
 .halves{display:grid;grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr);gap:clamp(18px,3vw,44px);margin-top:34px}
@@ -95,7 +86,6 @@ section+section{padding-top:clamp(40px,5vw,64px)}
 .parts .top3{color:var(--yellow);font-weight:700}
 
 .fixes{display:grid;grid-template-columns:1fr 1fr;gap:26px clamp(28px,5vw,72px);margin-top:26px}
-.chalky.fine{-webkit-mask-size:120px;mask-size:120px}
 .fixes div{display:grid;align-content:start;grid-template-columns:34px minmax(0,1fr);gap:0 12px}
 .fixes svg{width:30px;height:30px;grid-row:1/3}
 .fixes dt{font-weight:700;font-size:1.25rem;line-height:1.3}
@@ -115,7 +105,7 @@ section+section{padding-top:clamp(40px,5vw,64px)}
 .tick input:disabled{cursor:progress}
 .votes{border-collapse:collapse;width:100%;table-layout:fixed}
 .votes th,.votes td{text-align:left;font-weight:400;height:58px;padding:0;border-bottom:1.5px solid var(--rule)}
-.votes col.a{width:62px}.votes col.c{width:132px}
+.votes col.a{width:62px}#few{margin-top:6px}.votes col.c{width:132px}
 .votes th{font-weight:700;font-size:1.3rem;padding-top:7px}
 .votes td.n{text-align:right;padding-top:7px}
 .ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 40px;align-items:end}
@@ -146,19 +136,16 @@ footer p span{display:block;max-width:72ch}
 
 @media (max-width:860px){
   .halves{grid-template-columns:1fr;gap:40px}.halves>.divide{display:none}
-  .sizes,.fixes{grid-template-columns:1fr}
-  .top{grid-template-columns:1fr}
+  .sizes,.fixes{grid-template-columns:minmax(0,1fr)}
+  .top{grid-template-columns:minmax(0,1fr)}
   .corner{justify-self:start;padding-left:4px;display:grid;grid-template-columns:auto auto;gap:0 26px}.corner svg{display:none}
   .corner div{justify-content:flex-start;gap:10px}
 }
 @media (max-width:620px){
   .corner{gap:0 16px;padding-left:0;font-size:1rem}.corner div{gap:7px}
   .same col:first-child{width:36%}.same{font-size:.94em}
-  .chalky.fine{-webkit-mask-image:none;mask-image:none}
   body{font-size:18px}
-  .count col.a{width:66px}.count col.c{width:52px}
-  .count thead .long{display:none}
-  .poll,.sum,.ask{grid-template-columns:1fr}
+  .poll,.sum,.ask{grid-template-columns:minmax(0,1fr)}
   .votes col.c{width:104px}
   .parts,.parts tbody,.parts tr,.parts th,.parts td{display:block;width:auto;border:0;padding-right:0}
   .parts thead{display:none}

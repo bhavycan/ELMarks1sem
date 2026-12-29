@@ -19,13 +19,6 @@ window.chalk = (() => {
   const shade = (x, y, w, h, gap = 6) => { let d = ''; for (let s = gap * .6; s < w + h; s += gap + j(.8)) { const x1 = x + Math.min(s, w), y1 = y + Math.max(0, s - w), x2 = x + Math.max(0, s - h), y2 = y + Math.min(s, h); d += stroke(x1, y1, x2, y2, .7); } return d; };
   const ring = (cx, cy, rx, ry, over = .35) => { const n = 14, a0 = -1.9, pts = []; for (let i = 0; i <= n + 2; i++) { const t = a0 + (i / n) * Math.PI * 2, k = 1 + j(.025) + (i > n ? over * .12 : 0); pts.push([cx + Math.cos(t) * rx * k, cy + Math.sin(t) * ry * k]); }
     let d = `M${f(pts[0][0])} ${f(pts[0][1])}`; for (let i = 1; i < pts.length - 1; i++) d += `Q${f(pts[i][0])} ${f(pts[i][1])} ${f((pts[i][0] + pts[i + 1][0]) / 2)} ${f((pts[i][1] + pts[i + 1][1]) / 2)}`; return d; };
-  // counting strokes: four upright, the fifth across
-  const tally = (n, room, h = 21) => {
-    const s = svg('svg', {height: h + 4, width: room, class: 'chalky fine', 'aria-hidden': 'true'}); if (!n) return s;
-    const groups = Math.ceil(n / 5), g = Math.min(43, room / Math.max(groups, 1)), step = g * .175; let d = '';
-    for (let i = 0; i < n; i++) { const x = Math.floor(i / 5) * g + g * .16, k = i % 5; d += k < 4 ? stroke(x + k * step + 1, 3, x + k * step - .5, h, 1.1) : stroke(x - g * .11, h - 3.5, x + 3 * step + g * .13, 6, 1.1); }
-    s.append(path(d, 'w', Math.min(2.7, Math.max(1.35, g * .068)))); return s;
-  };
   const start = n => { seed = n; };
-  return {el, svg, stroke, path, box, shade, ring, tally, start, j};
+  return {el, svg, stroke, path, box, shade, ring, start, j};
 })();

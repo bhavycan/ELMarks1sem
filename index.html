@@ -12,7 +12,7 @@
 </head>
 <body>
 <nav class="rail" aria-label="Sections"><ul>
-  <li><a href="#spread">Tally</a></li>
+  <li><a href="#spread">Marks</a></li>
   <li><a href="#teams">Same marks</a></li>
   <li><a href="#team-poll">Hands up</a></li>
   <li><a href="#branches">Branches</a></li>
@@ -26,17 +26,16 @@
   <div class="top">
     <div>
       <h1>Eight in ten students scored 35 to 38 out of 40</h1>
-      <p class="lead">Experiential learning, first semester 2026-27. Pick a branch and the board is rubbed clean and counted again.</p>
+      <p class="lead">Experiential learning, first semester 2026-27. Pick a branch and the board is rubbed clean and drawn again.</p>
     </div>
     <dl class="corner"><div><dt>Date</dt><dd>29-12-2026</dd></div><div><dt>Strength</dt><dd>1,581</dd></div><div><dt>Marks complete</dt><dd>1,550</dd></div><div><dt>Incomplete</dt><dd>31</dd></div></dl>
   </div>
   <fieldset><legend class="sr">Branch</legend><div class="pick" id="pick"></div></fieldset>
   <p class="says" id="says" aria-live="polite"></p>
-  <div class="count"><table>
-    <colgroup><col class="a"><col><col class="c"></colgroup>
-    <thead><tr><th scope="col">Marks</th><th scope="col" id="per">Tally</th><th scope="col" class="n"><span class="long">Students</span></th></tr></thead>
-    <tbody id="tally"></tbody></table><div class="duster" id="duster"></div></div>
-  <noscript><p>Turn on JavaScript to see the tally marks and charts.</p></noscript>
+  <div class="count"><div id="graph"></div><div class="duster" id="duster"></div></div>
+  <p class="note" id="few"></p>
+  <div class="sr"><table><caption>Students at each final mark out of 40</caption><tbody id="graph-table"></tbody></table></div>
+  <noscript><p>Turn on JavaScript to see the charts.</p></noscript>
 </section>
 <div class="line" data-line></div>
 
@@ -53,7 +52,7 @@
     </div>
     <div class="divide" data-divide></div>
     <div>
-      <h3>One real group of five, names removed</h3>
+      <h3>What it looks like: a made-up team of five</h3>
       <table class="same" id="same"></table>
     </div>
   </div>
@@ -80,8 +79,8 @@
     <div>
       <h3>Votes so far</h3>
       <table class="votes"><colgroup><col class="a"><col><col class="c"></colgroup><tbody>
-        <tr><th scope="row">Yes</th><td id="poll-yes-tally"></td><td class="n" id="poll-yes"></td></tr>
-        <tr><th scope="row">No</th><td id="poll-no-tally"></td><td class="n" id="poll-no"></td></tr>
+        <tr><th scope="row">Yes</th><td id="poll-yes-bar"></td><td class="n" id="poll-yes"></td></tr>
+        <tr><th scope="row">No</th><td id="poll-no-bar"></td><td class="n" id="poll-no"></td></tr>
       </tbody></table>
       <p id="poll-total" aria-live="polite"></p>
     </div>
