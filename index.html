@@ -13,7 +13,6 @@
 <body>
 <nav class="rail" aria-label="Sections"><ul>
   <li><a href="#spread">Marks</a></li>
-  <li><a href="#teams">Same marks</a></li>
   <li><a href="#team-poll">Hands up</a></li>
   <li><a href="#branches">Branches</a></li>
   <li><a href="#parts">Ten parts</a></li>
@@ -36,36 +35,6 @@
   <p class="note" id="few"></p>
   <div class="sr"><table><caption>Students at each final mark out of 40</caption><tbody id="graph-table"></tbody></table></div>
   <noscript><p>Turn on JavaScript to see the charts.</p></noscript>
-</section>
-<div class="line" data-line></div>
-
-<section id="teams">
-  <h2>Whole teams seem to get the same marks</h2>
-  <p class="lead"><span>Each student gets ten separate marks. Most students match somebody else on all ten.</span></p>
-  <div class="halves">
-    <div>
-      <h3>Out of every 100 students</h3>
-      <div class="pies">
-        <div><div data-pie="85"></div><p><b>85</b> share all ten marks with at least one other student.</p></div>
-        <div><div data-pie="23"></div><p><b>23</b> would by chance, with the same marks shuffled among students on equal totals.</p></div>
-      </div>
-    </div>
-    <div class="divide" data-divide></div>
-    <div>
-      <h3>What it looks like: a made-up team of five</h3>
-      <table class="same" id="same"></table>
-    </div>
-  </div>
-  <div class="block">
-    <h3>How many people hold the same ten marks</h3>
-    <div class="sizes">
-      <div id="sizes"></div>
-      <div>
-        <p>Groups of 4 and 5 stand out by far, and 271 of the 290 matching groups mix two or more branches. That fits mixed project teams marked together.</p>
-        <p class="note" style="margin-top:12px">The sheet has no team column. This is worked out from the marks and is not a record of who worked together.</p>
-      </div>
-    </div>
-  </div>
 </section>
 <div class="line" data-line></div>
 
@@ -92,8 +61,10 @@
 
 <section id="branches">
   <h2>Civil is lowest, and the other branches sit close together</h2>
-  <p class="lead"><span>Totals out of 140. The yellow cross is the branch average, and the line covers the middle half of its students. One strong or weak team can move a branch, so small gaps mean little.</span></p>
+  <p class="lead"><span>Totals out of 140. The yellow cross is the branch average, and the line covers the middle half of its students.</span></p>
   <div class="draw" id="branch-chart"></div>
+  <h3 class="tabletitle">Every branch in numbers</h3>
+  <table class="nums" id="branch-table"></table>
 </section>
 <div class="line" data-line></div>
 
@@ -108,7 +79,7 @@
   <h2>Corrections needed in the sheet</h2>
   <dl class="fixes">
     <div><dt>31 students have at least one phase missing</dt><dd>15 of them have no marks at all. The other 16 have low totals because an entry is blank, absent or zero.</dd></div>
-    <div><dt>Five matching students have zero for Phase I</dt><dd>Their other seven marks are identical, so it looks like one team whose Phase I was never entered. It leaves them at 18 out of 40.</dd></div>
+    <div><dt>Five students have zero for Phase I</dt><dd>All five have the same marks everywhere else, so Phase I was probably never entered. It leaves them at 18 out of 40.</dd></div>
     <div><dt>One mark is above its limit</dt><dd>Partial Results reads 24 out of 15, which probably lifts that student's final mark.</dd></div>
     <div><dt>One total is 5 higher than its parts</dt><dd>The phase totals were typed by hand and don't match the marks beside them.</dd></div>
     <div><dt>Five rows look typed into the wrong columns</dt><dd>The first three marks read 19, 10 and 9 where the limits are 10, 10 and 20. The totals still look right.</dd></div>

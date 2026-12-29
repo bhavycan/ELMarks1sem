@@ -6,7 +6,6 @@ let lastW = innerWidth; addEventListener('resize', () => { if (innerWidth !== la
 
 /* chalk lines between parts of the board, and round the corner box */
 onWidth(() => document.querySelectorAll('[data-line]').forEach((n, i) => { C.start(40 + i); const w = n.clientWidth, s = svg('svg', {width: w, height: 14, class: 'chalky', 'aria-hidden': 'true'}); s.append(path(stroke(0, 7, w, 7, 2.6), 'w', 3, {opacity: .8})); n.replaceChildren(s); }));
-onWidth(() => document.querySelectorAll('[data-divide]').forEach(n => { n.replaceChildren(); const h = n.clientHeight; if (!h) return; C.start(9); const s = svg('svg', {width: 14, height: h, class: 'chalky', 'aria-hidden': 'true'}); s.append(path(stroke(7, 0, 7, h, 2.4), 'w', 3, {opacity: .8})); n.append(s); }));
 const corner = document.querySelector('.corner');
 onWidth(() => { corner.querySelector('svg')?.remove(); C.start(3); const w = corner.clientWidth, h = corner.clientHeight, s = svg('svg', {class: 'chalky', 'aria-hidden': 'true'}); s.append(path(stroke(2, -4, 2, h, 2) + stroke(0, h - 1, w + 6, h - 2, 2), 'w', 3)); corner.append(s); });
 
@@ -27,7 +26,7 @@ function graph(host, name) {   // one chalk column for each final mark
 function write() {
   const v = M.spread[branch], p = $('says'), t = $('graph-table'); graph($('graph'), branch); p.replaceChildren();
   if (branch === 'All') p.append(el('b', '', 'All 13 branches'), `: ${M.headline.complete.toLocaleString('en-IN')} students, average ${M.headline.avg40} out of 40.`);
-  else { const r = M.branches.find(r => r.code === branch); p.append(el('b', '', r.branch), `: ${r.students - r.missing} students, average ${r.avg40.toFixed(1)} out of 40.`); }
+  else { const r = M.branches.find(r => r.code === branch); p.append(el('b', '', r.branch), `: ${r.students} students, average ${r.avg40.toFixed(1)} out of 40.`); }
   $('few').textContent = v.includes(null) ? '<5 means fewer than five students, or none. Small numbers are hidden so nobody can be picked out.' : 'The number on each column is how many students got that mark.';
   t.replaceChildren(...v.map((n, i) => { const r = el('tr'), h = el('th', '', labels[i]); h.scope = 'row'; r.append(h, el('td', '', n === null ? 'fewer than 5' : n)); return r; }));
 }
@@ -49,41 +48,6 @@ async function rub() {
 onWidth(write);
 const opening = () => { if (!calm && document.body.animate) wipe('inset(100% 0 0 0)', 'inset(-6px 0 0 0)', 1000, 'cubic-bezier(.2,.7,.2,1)'); };
 
-/* ---- pies ---- */
-document.querySelectorAll('[data-pie]').forEach((n, i) => {
-  const v = +n.dataset.pie / 100, s = svg('svg', {viewBox: '0 0 200 200', role: 'img', 'aria-label': `${n.dataset.pie} out of 100`, class: 'chalky'}), R = 90, a = v * Math.PI * 2, id = 'pie' + i;
-  const ex = 100 + R * Math.sin(a), ey = 100 - R * Math.cos(a), clip = svg('clipPath', {id}); C.start(60 + i);
-  clip.append(svg('path', {d: `M100 100L100 ${100 - R}A${R} ${R} 0 ${v > .5 ? 1 : 0} 1 ${ex} ${ey}Z`}));
-  const g = svg('g', {'clip-path': `url(#${id})`}); g.append(path(shade(6, 6, 188, 188, 7), i ? 'w' : 'y', 3.6));
-  s.append(clip, g, path(ring(100, 100, R, R, .2), 'w', 3.2), path(stroke(100, 100, 100, 100 - R, 1.4) + stroke(100, 100, ex, ey, 1.4), 'w', 3)); n.append(s);
-});
-
-/* ---- five friends holding hands, one column of marks each ---- */
-{
-  const T = M.example, five = ['A', 'B', 'C', 'D', 'E'], t = $('same'), cg = el('colgroup'), hd = el('thead'), tb = el('tbody'), ft = el('tfoot'), r1 = el('tr'), r2 = el('tr');
-  t.append(el('caption', 'sr', 'A made-up example: ten marks for five students, all the same.')); for (let i = 0; i < 6; i++) cg.append(el('col'));
-  r1.append(el('td')); const lead = el('th'); lead.append(el('span', 'sr', 'Part')); r2.append(lead);
-  five.forEach((b, i) => {
-    const d = el('td'), s = svg('svg', {viewBox: '0 0 70 112', 'aria-hidden': 'true', class: 'chalky'}); C.start(80 + i);
-    s.append(path(ring(35, 20, 13, 14, .1) + stroke(35, 34, 35, 74, 1.6) + stroke(35, 74, 22, 108, 1.4) + stroke(35, 74, 48, 108, 1.4) + (i ? stroke(35, 46, -1, 62, 1.6) : stroke(35, 46, 12, 28, 1.4)) + (i < 4 ? stroke(35, 46, 71, 62, 1.6) : stroke(35, 46, 58, 28, 1.4)) + `M29 24Q35 30 41 24M30 17v1.5M40 17v1.5`, 'w', 2.8));
-    d.append(s); r1.append(d); const h = el('th', '', b); h.scope = 'col'; r2.append(h);
-  });
-  M.parts.forEach((p, k) => { const r = el('tr'), h = el('th', '', p.part); h.scope = 'row'; r.append(h, ...five.map(() => el('td', '', T.marks[k]))); tb.append(r); });
-  const fr = el('tr'), fh = el('th', '', 'Total out of 140'); fh.scope = 'row'; fr.append(fh, ...five.map(() => el('td', '', T.total))); ft.append(fr);
-  hd.append(r1, r2); t.append(cg, hd, tb, ft);
-}
-
-/* ---- group sizes, on proper axes ---- */
-onWidth(() => {
-  const n = $('sizes'), W = n.clientWidth, H = 300, L = 14, B = 52, top = 26, S = M.sets, s = svg('svg', {width: W, height: H, role: 'img', 'aria-label': 'Students by size of matching group: ' + S.map(x => `${x.size} people, ${x.students}`).join('; ')}); C.start(120);
-  const cw = (W - L - 22) / S.length, max = Math.max(...S.map(x => x.students)), g = svg('g', {class: 'chalky'}); 
-  S.forEach((x, i) => { const hi = x.size === '4' || x.size === '5', h = x.students / max * (H - B - top - 12), bx = L + 10 + i * cw, bw = cw * .72, y = H - B - h, c = hi ? 'y' : 'w';
-    s.append(path(shade(bx, y, bw, h, 7), c, 2.6, {opacity: hi ? .95 : .55}), path(box(bx, y, bw, h), c, 2.8));
-    s.append(svg('text', {x: bx + bw / 2, y: y - 8, 'text-anchor': 'middle', 'font-weight': 700, style: hi ? 'fill:var(--yellow)' : ''}, x.students), svg('text', {x: bx + bw / 2, y: H - B + 24, 'text-anchor': 'middle'}, x.size === '1' ? 'none' : x.size)); });
-  const y0 = H - B, xe = W - 4; s.append(path(stroke(L, y0 + 4, L, 4, 2) + `M${L - 6} 13L${L} 3L${L + 6} 13` + stroke(L - 4, y0, xe, y0, 2) + `M${xe - 9} ${y0 - 6}L${xe} ${y0}L${xe - 9} ${y0 + 6}`, 'w', 3), svg('text', {x: W / 2, y: H - 3, 'text-anchor': 'middle', style: 'fill:var(--dim)'}, 'People with the same ten marks'));
-  n.replaceChildren(s);
-});
-
 /* ---- branches on a number line ---- */
 onWidth(() => {
   const n = $('branch-chart'), W = n.clientWidth, wide = W > 640, L = wide ? 268 : 46, Rm = wide ? 74 : 56, rh = 36, top = 6, H = top + rh * M.branches.length + 44, lo = 115, hi = 133, x = v => L + (v - lo) / (hi - lo) * (W - L - Rm);
@@ -96,6 +60,16 @@ onWidth(() => {
   const y = H - 38; let ax = stroke(L - 6, y, W - Rm + 14, y, 1.8) + `M${W - Rm + 5} ${y - 6}L${W - Rm + 14} ${y}L${W - Rm + 5} ${y + 6}`; for (let v = 115; v <= 130; v++) ax += stroke(x(v), y - (v % 5 ? 4 : 8), x(v), y + (v % 5 ? 4 : 8), .6); s.append(path(ax, 'w', 2.6));
   for (let v = 115; v <= 130; v += 5) s.append(svg('text', {x: x(v), y: H - 6, 'text-anchor': 'middle'}, v)); n.replaceChildren(s);
 });
+
+/* ---- every branch in numbers ---- */
+{
+  const t = $('branch-table'), hd = el('thead'), tb = el('tbody'), hr = el('tr'), n1 = v => v.toFixed(1), w0 = v => String(Math.round(v));
+  const two = (long, short) => [el('span', 'long', long), el('span', 'short', short)];
+  [['Branch', 'Branch'], ['Students', 'Students'], ['Average out of 140', 'Avg /140'], ['Average out of 40', 'Avg /40'], ['Middle half, out of 140', 'Middle half']].forEach(x => { const c = el('th'); c.scope = 'col'; c.append(...two(...x)); hr.append(c); });
+  M.branches.forEach(b => { const r = el('tr', b.code === 'CV' ? 'hi' : ''), h = el('th'); h.scope = 'row'; h.append(...two(`${b.branch} (${b.code})`, b.code)); r.append(h, ...[b.students, n1(b.avg140), n1(b.avg40), `${w0(b.q1)}–${w0(b.q3)}`].map(v => el('td', '', v))); tb.append(r); });
+  const ft = el('tfoot'), r = el('tr'), h = el('th', '', 'All'); h.scope = 'row'; r.append(h, ...[M.headline.complete.toLocaleString('en-IN'), n1(M.headline.avg140), n1(M.headline.avg40), '123–131'].map(v => el('td', '', v))); ft.append(r);
+  hd.append(hr); t.append(hd, tb, ft);
+}
 
 /* ---- ten parts ---- */
 {
